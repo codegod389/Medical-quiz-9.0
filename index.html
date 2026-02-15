@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functional Organization of Nervous System: Comprehensive Quiz</title>
+    <style>
+        :root {
+            --primary: #2d3748;
+            --secondary: #4a5568;
+            --accent: #718096;
+            --light: #f7fafc;
+            --dark: #1a202c;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --sympathetic-color: #e53e3e;
+            --parasympathetic-color: #4299e1;
+            --cranial-color: #9f7aea;
+            --sacral-color: #48bb78;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(45, 55, 72, 0.9), rgba(74, 85, 104, 0.9)), 
+                        url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+            color: #2d3748;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary), var(--sympathetic-color));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nervous-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--sympathetic-color), var(--parasympathetic-color));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .quiz-info {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-item {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .info-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            color: #4a5568;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .quiz-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .questions-section {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section.visible {
+            display: block;
+        }
+        
+        .question {
+            margin-bottom: 35px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-left: 5px;
+        }
+        
+        .question-number::before {
+            content: "Q";
+            background: linear-gradient(135deg, var(--primary), var(--sympathetic-color));
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .question-text {
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            background: linear-gradient(to right, var(--light), #f7fafc);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sympathetic-note {
+            background: linear-gradient(to right, #fff5f5, #fed7d7);
+            border-left: 5px solid var(--sympathetic-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .parasympathetic-note {
+            background: linear-gradient(to right, #ebf8ff, #bee3f8);
+            border-left: 5px solid var(--parasympathetic-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .cranial-note {
+            background: linear-gradient(to right, #faf5ff, #e9d8fd);
+            border-left: 5px solid var(--cranial-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sacral-note {
+            background: linear-gradient(to right, #f0fff4, #c6f6d5);
+            border-left: 5px solid var(--sacral-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .peripheral-note {
+            background: linear-gradient(to right, #fffaf0, #feebc8);
+            border-left: 5px solid var(--warning);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-style: italic;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 18px 25px;
+            border: 2px solid #cbd5e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.08rem;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option::before {
+            content: attr(data-letter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            background: #edf2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark);
+            border-right: 2px solid #cbd5e0;
+        }
+        
+        .option-content {
+            margin-left: 45px;
+        }
+        
+        .option:hover {
+            background-color: #f7fafc;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option.selected {
+            background-color: #e6fffa;
+            border-color: var(--secondary);
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.15);
+        }
+        
+        .option.correct {
+            background-color: #f0fff4;
+            border-color: var(--success);
+            box-shadow: 0 4px 12px rgba(56, 161, 105, 0.15);
+        }
+        
+        .option.incorrect {
+            background-color: #fff5f5;
+            border-color: var(--danger);
+            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.15);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+        
+        button {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.15rem;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--sympathetic-color), var(--primary));
+            color: white;
+            flex: 2;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #ffffff, #f7fafc);
+            color: var(--dark);
+            flex: 1;
+            border: 2px solid #cbd5e0;
+        }
+        
+        .reset-btn:hover {
+            background: white;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .results-section {
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .score-display {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--sympathetic-color));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .score-value {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            gap: 25px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            flex: 1;
+            transition: transform 0.3s;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .passed .stat-value {
+            color: var(--success);
+        }
+        
+        .failed .stat-value {
+            color: var(--danger);
+        }
+        
+        .attempted .stat-value {
+            color: var(--secondary);
+        }
+        
+        .answer-bank {
+            margin-top: 50px;
+        }
+        
+        .answer-item {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-correct {
+            color: var(--success);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #f0fff4;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .answer-incorrect {
+            color: var(--danger);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #fff5f5;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin: 25px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--sympathetic-color), var(--primary));
+            transition: width 0.5s;
+        }
+        
+        @media (max-width: 1200px) {
+            .quiz-container {
+                flex-direction: column;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .score-value {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .score-value {
+                font-size: 2.5rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            
+            .option {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="nervous-icon">🧠</div>
+            <h1>Functional Organization of Nervous System: Comprehensive Quiz</h1>
+            <p class="subtitle">20 Questions Covering CNS, PNS, Neuronal Circuits, Sensory & Motor Systems</p>
+            <div class="difficulty-badge">ADVANCED NEUROPHYSIOLOGY & ORGANIZATION</div>
+        </header>
+        
+        <div class="quiz-info">
+            <div class="info-item">
+                <div class="info-value">20</div>
+                <div class="info-label">Questions</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">CNS & PNS</div>
+                <div class="info-label">Division</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Sensory</div>
+                <div class="info-label">Systems</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Motor</div>
+                <div class="info-label">Systems</div>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress-bar" style="width: 0%"></div>
+        </div>
+        
+        <div class="quiz-container">
+            <div class="questions-section" id="questions-section">
+                <!-- Questions will be dynamically inserted here -->
+            </div>
+            
+            <div class="answer-section" id="answer-section">
+                <h2>Comprehensive Answer Bank</h2>
+                <p>Detailed explanations based on Kandel's Principles of Neural Science</p>
+                <div id="answer-bank">
+                    <!-- Answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="reset-btn" id="reset-btn">Reset Quiz</button>
+            <button class="submit-btn" id="submit-btn">Submit Answers</button>
+        </div>
+        
+        <div class="results-section" id="results-section">
+            <div class="score-display">
+                <h2>Your Nervous System Organization Knowledge Score</h2>
+                <div class="score-value" id="score-value">0/20</div>
+                <p>Comprehensive Coverage of Functional Organization Principles</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-box attempted">
+                    <div class="stat-value" id="attempted-value">0</div>
+                    <div class="stat-label">Questions Attempted</div>
+                </div>
+                <div class="stat-box passed">
+                    <div class="stat-value" id="passed-value">0</div>
+                    <div class="stat-label">Questions Passed</div>
+                </div>
+                <div class="stat-box failed">
+                    <div class="stat-value" id="failed-value">0</div>
+                    <div class="stat-label">Questions Failed</div>
+                </div>
+            </div>
+            
+            <div class="answer-bank">
+                <h3>Detailed Explanations</h3>
+                <div id="detailed-answers">
+                    <!-- Detailed answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 20 Comprehensive questions on Functional Organization of Nervous System
+        const quizData = [
+            {
+                question: "The nervous system is functionally divided into:",
+                options: [
+                    "Central and peripheral nervous systems",
+                    "Somatic and autonomic nervous systems",
+                    "Sensory (afferent) and motor (efferent) divisions",
+                    "All of the above represent functional divisions"
+                ],
+                correct: 3,
+                explanation: "The nervous system has multiple overlapping functional divisions: 1) Anatomical: CNS (brain/spinal cord) vs PNS (nerves/ganglia); 2) Functional: Sensory (afferent) vs Motor (efferent); 3) Motor: Somatic (voluntary) vs Autonomic (involuntary)."
+            },
+            {
+                question: "Afferent neurons carry information:",
+                options: [
+                    "From CNS to peripheral effectors",
+                    "From periphery to CNS",
+                    "Between CNS regions",
+                    "Within spinal cord only"
+                ],
+                correct: 1,
+                explanation: "Afferent (sensory) neurons transmit information from peripheral receptors to CNS. Efferent (motor) neurons carry commands from CNS to effectors (muscles/glands). Interneurons connect neurons within CNS."
+            },
+            {
+                question: "The somatic nervous system controls:",
+                options: [
+                    "Voluntary skeletal muscle contractions",
+                    "Involuntary smooth muscle contractions",
+                    "Cardiac muscle contractions",
+                    "All glandular secretions"
+                ],
+                correct: 0,
+                explanation: "Somatic nervous system: voluntary control of skeletal muscles via single motor neuron from CNS to muscle. Autonomic nervous system: involuntary control of smooth/cardiac muscles and glands via two-neuron chain (preganglionic → postganglionic)."
+            },
+            {
+                question: "The autonomic nervous system is subdivided into:",
+                options: [
+                    "Sympathetic and parasympathetic divisions",
+                    "Somatic and visceral divisions",
+                    "Central and peripheral divisions",
+                    "Afferent and efferent divisions"
+                ],
+                correct: 0,
+                explanation: "Autonomic nervous system divisions: 1) Sympathetic (thoracolumbar): 'fight or flight', 2) Parasympathetic (craniosacral): 'rest and digest', 3) Enteric (GI intrinsic). Often have antagonistic effects on same organs."
+            },
+            {
+                question: "The basic functional unit of the nervous system is the:",
+                options: [
+                    "Neuron",
+                    "Glial cell",
+                    "Neurotransmitter",
+                    "Synapse"
+                ],
+                correct: 0,
+                explanation: "Neuron is the basic structural and functional unit. Neurons receive, integrate, and transmit information via electrical (action potentials) and chemical (neurotransmitters) signaling. Glial cells support neurons."
+            },
+            {
+                question: "Divergence in neuronal circuits refers to:",
+                options: [
+                    "One neuron synapsing with many neurons",
+                    "Many neurons synapsing with one neuron",
+                    "Neurons forming closed loops",
+                    "Parallel processing pathways"
+                ],
+                correct: 0,
+                explanation: "Divergence: one neuron branches to synapse with many neurons → amplifies signal. Convergence: many neurons synapse on one neuron → integrates multiple inputs. These patterns determine information flow and processing."
+            },
+            {
+                question: "The dorsal root ganglia contain:",
+                options: [
+                    "Cell bodies of motor neurons",
+                    "Cell bodies of sensory neurons",
+                    "Sympathetic ganglia",
+                    "Parasympathetic ganglia"
+                ],
+                correct: 1,
+                explanation: "Dorsal root ganglia contain cell bodies of sensory (afferent) neurons. Ventral horn contains cell bodies of somatic motor neurons. Lateral horn (T1-L2) contains sympathetic preganglionic neurons."
+            },
+            {
+                question: "A reflex arc minimally requires:",
+                options: [
+                    "Sensory neuron, interneuron, motor neuron",
+                    "Only sensory and motor neurons",
+                    "Only interneurons",
+                    "Sensory receptor, sensory neuron, integration center, motor neuron, effector"
+                ],
+                correct: 3,
+                explanation: "Reflex arc components: 1) Receptor (detects stimulus), 2) Sensory neuron (afferent), 3) Integration center (CNS, may include interneurons), 4) Motor neuron (efferent), 5) Effector (muscle/gland produces response)."
+            },
+            {
+                question: "Upper motor neurons are located in:",
+                options: [
+                    "Ventral horn of spinal cord",
+                    "Brainstem and cerebral cortex",
+                    "Dorsal root ganglia",
+                    "Autonomic ganglia"
+                ],
+                correct: 1,
+                explanation: "Upper motor neurons (UMNs) originate in cerebral cortex (corticospinal tract) or brainstem (rubrospinal, vestibulospinal, etc.) → synapse on lower motor neurons (LMNs) in ventral horn. LMNs directly innervate skeletal muscle."
+            },
+            {
+                question: "The principle of 'labeled lines' in sensory systems means:",
+                options: [
+                    "Specific neurons code for specific modalities",
+                    "All neurons respond to all stimuli",
+                    "Neurons randomly code for stimuli",
+                    "Only intensity matters, not modality"
+                ],
+                correct: 0,
+                explanation: "Labeled line principle: sensory neurons are specialized for specific modalities (touch, pain, temperature) and their central connections maintain this specificity. Brain interprets activity in specific pathway as specific sensation regardless of how activated."
+            },
+            {
+                question: "Somatotopic organization refers to:",
+                options: [
+                    "Spatial representation of body parts in CNS",
+                    "Organization by sensory modality",
+                    "Organization by intensity",
+                    "Random organization of body representation"
+                ],
+                correct: 0,
+                explanation: "Somatotopy: orderly representation of body regions in CNS (e.g., motor homunculus in precentral gyrus, sensory homunculus in postcentral gyrus). Adjacent body parts represented in adjacent CNS areas, though not proportionally (lips/hands overrepresented)."
+            },
+            {
+                question: "The blood-brain barrier is primarily formed by:",
+                options: [
+                    "Astrocyte end-feet",
+                    "Tight junctions between endothelial cells",
+                    "Microglial processes",
+                    "Neuronal membranes"
+                ],
+                correct: 1,
+                explanation: "Blood-brain barrier: tight junctions between cerebral capillary endothelial cells (limiting paracellular transport) + astrocyte end-feet covering vessels + pericytes. Protects brain from toxins, maintains stable environment. Areas lacking BBB: circumventricular organs."
+            },
+            {
+                question: "The reticular formation is primarily involved in:",
+                options: [
+                    "Consciousness and arousal",
+                    "Fine motor control",
+                    "Visual processing",
+                    "Language comprehension"
+                ],
+                correct: 0,
+                explanation: "Reticular formation (brainstem core): regulates consciousness/arousal via reticular activating system (RAS). Also modulates motor function, autonomic control, pain perception. Damage can cause coma."
+            },
+            {
+                question: "Parallel processing in sensory systems allows:",
+                options: [
+                    "Simultaneous analysis of different stimulus features",
+                    "Only sequential processing",
+                    "Processing in one pathway only",
+                    "Elimination of redundant information"
+                ],
+                correct: 0,
+                explanation: "Parallel processing: different stimulus attributes (shape, color, motion) processed simultaneously in separate pathways. Combined later for perception. Faster than serial processing and allows feature integration."
+            },
+            {
+                question: "Lateral inhibition enhances:",
+                options: [
+                    "Contrast and edge detection",
+                    "Signal amplification",
+                    "Signal diffusion",
+                    "Signal attenuation"
+                ],
+                correct: 0,
+                explanation: "Lateral inhibition: active neurons inhibit neighboring neurons → enhances contrast at edges, sharpens spatial discrimination. Important in sensory systems (visual, tactile). Example: Mach bands in vision, two-point discrimination in touch."
+            },
+            {
+                question: "The principle of 'final common pathway' refers to:",
+                options: [
+                    "Lower motor neurons",
+                    "Upper motor neurons",
+                    "Sensory neurons",
+                    "Interneurons"
+                ],
+                correct: 0,
+                explanation: "Final common pathway: lower motor neurons (alpha motor neurons in ventral horn) that directly innervate skeletal muscle. All motor commands (voluntary, reflexes, postural) ultimately converge here. Damage causes flaccid paralysis, atrophy, hyporeflexia."
+            },
+            {
+                question: "Neuroplasticity refers to:",
+                options: [
+                    "Brain's ability to reorganize and form new connections",
+                    "Rigid, fixed neuronal connections",
+                    "Only developmental changes",
+                    "Only repair after injury"
+                ],
+                correct: 0,
+                explanation: "Neuroplasticity: nervous system's ability to change structure/function in response to experience, learning, injury, or development. Includes: synaptic plasticity (LTP, LTD), cortical remapping, axonal sprouting, neurogenesis (limited in adults)."
+            },
+            {
+                question: "The dorsal column-medial lemniscal pathway carries:",
+                options: [
+                    "Fine touch, vibration, proprioception",
+                    "Pain and temperature",
+                    "Crude touch and pressure",
+                    "All somatosensory modalities"
+                ],
+                correct: 0,
+                explanation: "Dorsal column-medial lemniscus: carries fine touch, vibration, proprioception (conscious). First-order neurons ascend ipsilaterally in dorsal columns → synapse in medulla (nucleus gracilis/cuneatus) → cross → medial lemniscus → thalamus (VPL) → primary somatosensory cortex."
+            },
+            {
+                question: "The spinothalamic tract carries:",
+                options: [
+                    "Pain, temperature, crude touch",
+                    "Fine touch and proprioception",
+                    "Motor commands",
+                    "Visceral sensation only"
+                ],
+                correct: 0,
+                explanation: "Spinothalamic tract (anterolateral system): carries pain, temperature, crude touch. First-order neurons synapse in dorsal horn → second-order neurons cross immediately in spinal cord → ascend in anterolateral quadrant → thalamus (VPL) → cortex. Lesion causes contralateral loss."
+            },
+            {
+                question: "The principle of 'reciprocal innervation' in reflexes ensures:",
+                options: [
+                    "Agonist contraction with antagonist relaxation",
+                    "Both agonist and antagonist contract",
+                    "Both agonist and antagonist relax",
+                    "Random muscle activation"
+                ],
+                correct: 0,
+                explanation: "Reciprocal innervation: when agonist muscle contracts, antagonist muscle relaxes via Ia inhibitory interneurons. Prevents opposing muscles from working against each other. Essential for coordinated movement in stretch reflex and voluntary movement."
+            }
+        ];
+
+        // Function to shuffle array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Initialize the quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            const questionsSection = document.getElementById('questions-section');
+            const answerSection = document.getElementById('answer-section');
+            const answerBank = document.getElementById('answer-bank');
+            const submitBtn = document.getElementById('submit-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const resultsSection = document.getElementById('results-section');
+            const scoreValue = document.getElementById('score-value');
+            const attemptedValue = document.getElementById('attempted-value');
+            const passedValue = document.getElementById('passed-value');
+            const failedValue = document.getElementById('failed-value');
+            const detailedAnswers = document.getElementById('detailed-answers');
+            const progressBar = document.getElementById('progress-bar');
+            
+            let userAnswers = Array(quizData.length).fill(null);
+            
+            // Create question elements with shuffled answer options
+            quizData.forEach((questionData, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                // Shuffle the options but remember correct answer position
+                const optionsWithIndices = questionData.options.map((option, i) => ({ option, originalIndex: i }));
+                const shuffledOptions = shuffleArray([...optionsWithIndices]);
+                const correctAnswerNewIndex = shuffledOptions.findIndex(item => item.originalIndex === questionData.correct);
+                
+                // Store the new correct index in the question data
+                questionData.shuffledCorrect = correctAnswerNewIndex;
+                
+                // All questions cover functional organization
+                const categoryNote = `<div class="peripheral-note">Functional Organization: This question covers nervous system divisions, neuronal circuits, sensory/motor systems, and organizational principles.</div>`;
+                
+                questionElement.innerHTML = `
+                    <div class="question-number">${index + 1}</div>
+                    <div class="question-text">${questionData.question}</div>
+                    ${categoryNote}
+                    <div class="options">
+                        ${shuffledOptions.map((item, optionIndex) => `
+                            <div class="option" data-question="${index}" data-option="${optionIndex}" data-original="${item.originalIndex}" data-letter="${String.fromCharCode(65 + optionIndex)}">
+                                <div class="option-content">${item.option}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                questionsSection.appendChild(questionElement);
+                
+                // Create answer element for answer bank
+                const answerElement = document.createElement('div');
+                answerElement.className = 'answer-item';
+                answerElement.innerHTML = `
+                    <strong>${index + 1}. ${questionData.question}</strong><br>
+                    <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span>
+                `;
+                answerBank.appendChild(answerElement);
+            });
+            
+            // Update progress bar
+            function updateProgress() {
+                const answered = userAnswers.filter(answer => answer !== null).length;
+                const progress = (answered / quizData.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionIndex = parseInt(this.getAttribute('data-question'));
+                    const optionIndex = parseInt(this.getAttribute('data-option'));
+                    
+                    // Remove selected class from all options in this question
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${questionIndex}"]`);
+                    questionOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Store user's answer
+                    userAnswers[questionIndex] = optionIndex;
+                    
+                    // Update progress
+                    updateProgress();
+                });
+            });
+            
+            // Submit button event listener
+            submitBtn.addEventListener('click', function() {
+                let score = 0;
+                let attempted = 0;
+                let passed = 0;
+                let failed = 0;
+                
+                // Clear previous detailed answers
+                detailedAnswers.innerHTML = '';
+                
+                // Evaluate answers
+                quizData.forEach((questionData, index) => {
+                    const userAnswer = userAnswers[index];
+                    const correctAnswer = questionData.shuffledCorrect;
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${index}"]`);
+                    
+                    if (userAnswer !== null) {
+                        attempted++;
+                        
+                        // Mark correct/incorrect answers
+                        questionOptions.forEach((option, optionIndex) => {
+                            if (optionIndex === correctAnswer) {
+                                option.classList.add('correct');
+                            } else if (optionIndex === userAnswer && userAnswer !== correctAnswer) {
+                                option.classList.add('incorrect');
+                            }
+                        });
+                        
+                        if (userAnswer === correctAnswer) {
+                            score++;
+                            passed++;
+                        } else {
+                            failed++;
+                        }
+                        
+                        // Get the original letter for the user's answer
+                        const userOptionElement = document.querySelector(`.option[data-question="${index}"][data-option="${userAnswer}"]`);
+                        const userOriginalIndex = userOptionElement ? parseInt(userOptionElement.getAttribute('data-original')) : null;
+                        const userAnswerLetter = userOriginalIndex !== null ? String.fromCharCode(65 + userOriginalIndex) : '?';
+                        const userAnswerText = userOptionElement ? userOptionElement.querySelector('.option-content').textContent : 'Not selected';
+                        
+                        // Create detailed answer element
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        const userAnswerClass = userAnswer === correctAnswer ? 'answer-correct' : 'answer-incorrect';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="${userAnswerClass}">Your answer: ${userAnswerLetter}. ${userAnswerText}</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="peripheral-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    } else {
+                        // Create detailed answer for unattempted question
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="answer-incorrect">Your answer: Not attempted</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="peripheral-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    }
+                });
+                
+                // Update score and stats
+                scoreValue.textContent = `${score}/${quizData.length}`;
+                attemptedValue.textContent = attempted;
+                passedValue.textContent = passed;
+                failedValue.textContent = failed;
+                
+                // Show results section and answer section
+                resultsSection.style.display = 'block';
+                answerSection.classList.add('visible');
+                
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Reset button event listener
+            resetBtn.addEventListener('click', function() {
+                userAnswers = Array(quizData.length).fill(null);
+                
+                // Clear all selections
+                document.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                // Hide results section and answer section
+                resultsSection.style.display = 'none';
+                answerSection.classList.remove('visible');
+                
+                // Reset progress bar
+                progressBar.style.width = '0%';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
